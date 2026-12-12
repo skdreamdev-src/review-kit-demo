@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Local Guide Account Setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230e7c66' d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z'/%3E%3Cpath fill='%23f5b53d' d='m12 5.6 1 2.2 2.4.2-1.8 1.6.5 2.3-2.1-1.2-2.1 1.2.5-2.3L8.6 8l2.4-.2z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" class="brand-ic"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#f5b53d" d="m12 5.6 1 2.2 2.4.2-1.8 1.6.5 2.3-2.1-1.2-2.1 1.2.5-2.3L8.6 8l2.4-.2z"/></svg>
+      <span>Review<b>Kit</b></span>
+    </a>
+    <nav class="links">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#kit" data-i18n="nav.kit">QR Kit</a>
+      <a href="#guide" data-i18n="nav.guide">Customer guide</a>
+      <a href="#wa" data-i18n="nav.wa">WhatsApp</a>
+      <a href="#profile" data-i18n="nav.profile">Profile check</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="on" data-lang="en">EN</button>
+      <button data-lang="ms">BM</button>
+      <i class="lang-pill"></i>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <video id="heroVideo" autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+      <source src="assets/hero.webm" type="video/webm">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-in" style="--d:.1s">
+        <span class="dot"></span><span data-i18n="hero.eyebrow">Local Guides Review Kit · Sungai Petani</span>
+      </p>
+      <h1 class="hero-in" style="--d:.25s" data-i18n="hero.title">More <em>real</em> Google reviews.<br>From real customers.</h1>
+      <p class="lead hero-in" style="--d:.4s" data-i18n="hero.sub">Customers scan one QR code, use their own Google account and leave an honest review in 30 seconds. No fake accounts. No risk.</p>
+      <div class="cta hero-in" style="--d:.55s">
+        <a class="btn btn-main" href="#kit"><span data-i18n="hero.cta1">See the kit</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#guide" data-i18n="hero.cta2">Customer guide</a>
+      </div>
+    </div>
+
+    <!-- review card mock -->
+    <div class="rcard hero-in" style="--d:.5s" id="rcard">
+      <div class="rcard-top">
+        <div class="biz-logo">TT</div>
+        <div>
+          <b>Teh Tarik House</b>
+          <small>Sungai Petani, Kedah</small>
+        </div>
+        <span class="tag" data-i18n="common.sample">Sample</span>
+      </div>
+      <p class="rcard-label" data-i18n="card.rate">Rate your visit</p>
+      <div class="stars" id="cardStars">
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+      </div>
+      <div class="rcard-text"><span id="cardText"></span><i class="caret"></i></div>
+      <div class="rcard-foot">
+        <div class="who">
+          <span class="ava">A</span>
+          <div><b>Aisyah R.</b><small data-i18n="card.level">Local Guide · Level 4</small></div>
+        </div>
+        <button class="post" id="cardPost" data-i18n="card.post">Post</button>
+      </div>
+      <p class="own">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <span data-i18n="card.own">Posted from her own Google account</span>
+      </p>
+      <div class="posted" id="cardDone">
+        <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg>
+        <span data-i18n="card.done">Review posted</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#strip"><span></span></a>
+</section>
+
+<!-- STATS -->
+<section class="strip" id="strip">
+  <div class="wrap strip-grid">
+    <div class="stat reveal" style="--d:0s"><b><span class="count" data-to="30">0</span>s</b><small data-i18n="stat.1">to leave a review</small></div>
+    <div class="stat reveal" style="--d:.1s"><b><span class="count" data-to="2">0</span></b><small data-i18n="stat.2">languages: EN + BM</small></div>
+    <div class="stat reveal" style="--d:.2s"><b><span class="count" data-to="0">0</span></b><small data-i18n="stat.3">fake accounts</small></div>
+    <div class="stat reveal" style="--d:.3s"><b><span class="count" data-to="100">0</span>%</b><small data-i18n="stat.4">customers' own words</small></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker" data-i18n="how.kicker">How it works</p>
+      <h2 data-i18n="how.title">3 steps. 30 seconds.</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal" style="--d:0s">
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg></div>
+        <span class="num">01</span>
+        <h3 data-i18n="how.s1t">Scan</h3>
+        <p data-i18n="how.s1">Customer scans the QR on the table or receipt.</p>
+      </article>
+      <article class="step reveal" style="--d:.15s">
+        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></div>
+        <span class="num">02</span>
+        <h3 data-i18n="how.s2t">Rate</h3>
+        <p data-i18n="how.s2">Tap the stars and write what they liked.</p>
+      </article>
+      <article class="step reveal" style="--d:.3s">
+        <div class="step-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/><path d="m15.5 11.5 1.8 1.8 3.5-3.8"/></svg></div>
+        <span class="num">03</span>
+        <h3 data-i18n="how.s3t">Post</h3>
+        <p data-i18n="how.s3">Posted from their own Google account. Done.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QR KIT -->
+<section class="sec sec-alt" id="kit">
+  <div class="wrap kit-grid">
+    <div class="kit-left">
+      <div class="head reveal">
+        <p class="kicker" data-i18n="kit.kicker">Your QR kit</p>
+        <h2 data-i18n="kit.title">One code. Every table.</h2>
+        <p class="sub" data-i18n="kit.sub">A real, scannable QR code and a short review link for your business. Ready to print or share.</p>
+      </div>
+
+      <div class="qr-card reveal" style="--d:.1s">
+        <div class="qr-box" id="qrBox">
+          <img src="assets/qr.svg" alt="QR code">
+          <i class="scan-line"></i>
+        </div>
+        <div class="qr-info">
+          <b>Teh Tarik House</b>
+          <small data-i18n="kit.link">Review link</small>
+          <div class="linkrow">
+            <code>g.page/r/sample-teh-tarik-house/review</code>
+            <button class="copy" id="copyBtn">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>
+              <span data-i18n="kit.copy">Copy</span>
+            </button>
+          </div>
+          <div class="qr-actions">
+            <a class="chip" href="assets/qr.png" download="review-qr.png">
+              <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="kit.png">Download PNG</span></a>
+            <a class="chip" href="#kit">
+              <svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg><span data-i18n="kit.print">Print stand (A6)</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stand-scene reveal" style="--d:.2s" id="standScene">
+      <img class="scene-bg" src="assets/table.jpg" alt="">
+      <div class="stand" id="stand">
+        <div class="stand-face">
+          <div class="stand-brand"><span class="biz-logo sm">TT</span>Teh Tarik House</div>
+          <p class="stand-q" data-i18n="stand.q">Enjoyed your visit?</p>
+          <img class="stand-qr" src="assets/qr.svg" alt="">
+          <p class="stand-a" data-i18n="stand.a">Scan &amp; review us on Google Maps</p>
+          <div class="stand-stars">★★★★★</div>
+          <small data-i18n="stand.t">Takes 30 seconds</small>
+        </div>
+        <div class="stand-base"></div>
+      </div>
+      <span class="scene-tag" data-i18n="stand.tag">Print-ready A6 table stand</span>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="sec" id="guide">
+  <div class="wrap">
+    <div class="head reveal center">
+      <p class="kicker" data-i18n="guide.kicker">Customer guide</p>
+      <h2 data-i18n="guide.title">Their account. Their review.</h2>
+    </div>
+    <div class="guide-grid">
+      <article class="g reveal" style="--d:0s">
+        <span class="g-n">1</span>
+        <h3 data-i18n="guide.1t">Use your own Google account</h3>
+        <p data-i18n="guide.1">Sign in on your own phone. New? Create one in 2 minutes.</p>
+      </article>
+      <article class="g reveal" style="--d:.1s">
+        <span class="g-n">2</span>
+        <h3 data-i18n="guide.2t">Join Local Guides</h3>
+        <p data-i18n="guide.2">Open Google Maps → Contribute → Join Local Guides. It's free.</p>
+      </article>
+      <article class="g reveal" style="--d:.2s">
+        <span class="g-n">3</span>
+        <h3 data-i18n="guide.3t">Scan &amp; write honestly</h3>
+        <p data-i18n="guide.3">Scan the QR, pick your stars, say what you really think.</p>
+      </article>
+      <article class="g reveal" style="--d:.3s">
+        <span class="g-n">4</span>
+        <h3 data-i18n="guide.4t">Add a photo (optional)</h3>
+        <p data-i18n="guide.4">Real photos help other customers and earn Local Guide points.</p>
+      </article>
+    </div>
+
+    <div class="rules reveal">
+      <div class="rules-head">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <h3 data-i18n="rules.title">Google's review rules, made simple</h3>
+      </div>
+      <div class="rules-cols">
+        <ul class="do">
+          <li class="rh" data-i18n="rules.do">Do</li>
+          <li><i>✓</i><span data-i18n="rules.d1">Review places you really visited</span></li>
+          <li><i>✓</i><span data-i18n="rules.d2">Use your own words</span></li>
+          <li><i>✓</i><span data-i18n="rules.d3">One account per person</span></li>
+        </ul>
+        <ul class="dont">
+          <li class="rh" data-i18n="rules.dont">Don't</li>
+          <li><i>✕</i><span data-i18n="rules.n1">Post reviews for someone else</span></li>
+          <li><i>✕</i><span data-i18n="rules.n2">Share logins or use bought accounts</span></li>
+          <li><i>✕</i><span data-i18n="rules.n3">Give discounts in exchange for reviews</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<section class="sec sec-dark" id="wa">
+  <div class="wrap wa-grid">
+    <div class="wa-copy">
+      <div class="head reveal">
+        <p class="kicker" data-i18n="wa.kicker">WhatsApp message</p>
+        <h2 data-i18n="wa.title">Ask nicely. Get more reviews.</h2>
+        <p class="sub" data-i18n="wa.sub">A ready-to-send message in English and Malay. Copy, paste and send after every visit.</p>
+      </div>
+      <ul class="ticks reveal" style="--d:.15s">
+        <li data-i18n="wa.b1">Personal: uses the customer's name</li>
+        <li data-i18n="wa.b2">No pressure, no rewards: fully within the rules</li>
+        <li data-i18n="wa.b3">Works on WhatsApp, SMS and Instagram DM</li>
+      </ul>
+    </div>
+
+    <div class="phone reveal" style="--d:.2s">
+      <div class="phone-in">
+        <div class="wa-top">
+          <svg viewBox="0 0 24 24" class="back"><path d="M15 5l-7 7 7 7"/></svg>
+          <span class="ava ava-g">A</span>
+          <div><b>Aisyah R.</b><small>online</small></div>
+        </div>
+        <div class="wa-body">
+          <div class="day" data-i18n="wa.today">Today</div>
+          <div class="bubble in"><span data-i18n="wa.in">Thanks, the teh tarik was great! 😊</span><time>3:41 PM</time></div>
+          <div class="bubble out" id="waOut">
+            <span id="waText"></span><i class="caret"></i>
+            <div class="lp" id="waLink">
+              <span class="wa-url">g.page/r/sample-teh-tarik-house/review</span>
+              <div class="lp-row"><div class="lp-ic"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/></svg></div>
+              <div><b>Teh Tarik House</b><small data-i18n="wa.lp">Write a review · Google Maps</small></div></div>
+            </div>
+            <time>3:42 PM <svg viewBox="0 0 24 24" class="ticks2"><path d="m2 12.5 4 4 8-9M10 16.5l1 1 8-10"/></svg></time>
+          </div>
+        </div>
+        <div class="wa-input"><span data-i18n="wa.ph">Message</span><i class="send"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-7z"/></svg></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE CHECK -->
+<section class="sec" id="profile">
+  <div class="wrap prof-grid">
+    <div class="prof-card reveal">
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-num"><b id="ringNum">0</b><small data-i18n="prof.score">Profile score</small></div>
+      </div>
+      <div class="seg" id="seg">
+        <button class="on" data-state="before" data-i18n="prof.before">Before</button>
+        <button data-state="after" data-i18n="prof.after">After fix</button>
+        <i class="seg-pill"></i>
+      </div>
+    </div>
+
+    <div class="prof-right">
+      <div class="head reveal">
+        <p class="kicker" data-i18n="prof.kicker">Google Business Profile check</p>
+        <h2 data-i18n="prof.title">Fix the profile. Then ask for reviews.</h2>
+      </div>
+      <ul class="checks reveal" style="--d:.1s" id="checks">
+        <li class="ok"><i></i><span data-i18n="prof.c1">Opening hours</span></li>
+        <li class="ok"><i></i><span data-i18n="prof.c2">Main category: Café</span></li>
+        <li class="ok"><i></i><span data-i18n="prof.c3">Phone number &amp; map pin</span></li>
+        <li><i></i><span data-i18n="prof.c4">10+ real photos</span></li>
+        <li><i></i><span data-i18n="prof.c5">Business description</span></li>
+        <li><i></i><span data-i18n="prof.c6">Reply to every review</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="sec sec-alt" id="packages">
+  <div class="wrap">
+    <div class="head reveal center">
+      <p class="kicker" data-i18n="pk.kicker">What you get</p>
+      <h2 data-i18n="pk.title">Pick your kit</h2>
+    </div>
+    <div class="pk-grid">
+      <article class="pk reveal" style="--d:0s">
+        <div class="pk-top"><h3>BASIC</h3><span class="time" data-i18n="pk.t1">1 day</span></div>
+        <ul>
+          <li data-i18n="pk.b1">QR code + short review link</li>
+          <li data-i18n="pk.b2">Customer guide (EN + BM)</li>
+          <li data-i18n="pk.b3">Print-ready PNG + PDF</li>
+        </ul>
+      </article>
+      <article class="pk pk-hot reveal" style="--d:.15s">
+        <span class="badge" data-i18n="pk.hot">Most popular</span>
+        <div class="pk-top"><h3>FULL</h3><span class="time" data-i18n="pk.t2">2 days</span></div>
+        <ul>
+          <li data-i18n="pk.f1">Everything in Basic</li>
+          <li data-i18n="pk.f2">QR table stand with your logo</li>
+          <li data-i18n="pk.f3">Profile check + fix</li>
+          <li data-i18n="pk.f4">WhatsApp message (EN + BM)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" class="brand-ic"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><path fill="#f5b53d" d="m12 5.6 1 2.2 2.4.2-1.8 1.6.5 2.3-2.1-1.2-2.1 1.2.5-2.3L8.6 8l2.4-.2z"/></svg>
+      <span>Review<b>Kit</b></span>
+    </a>
+    <p data-i18n="foot.t">Demo for Teh Tarik House (sample business). Every review comes from a real customer, on their own Google account.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
